@@ -1,0 +1,3 @@
+module HOUSEOFLERUSHA
+
+go 1.25.0

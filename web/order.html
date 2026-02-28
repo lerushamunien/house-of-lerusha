@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Order - House of Lerusha</title>
+</head>
+
+<body>
+    <h1>Place Your Order 🍛</h1>
+
+    <form method="POST" action="/order">
+        <label>Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <label>Soji (quantity):</label><br>
+        <input type="number" name="soji" min="0"><br><br>
+
+        <label>Samosas (quantity):</label><br>
+        <input type="number" name="samosas" min="0"><br><br>
+
+        <label>Masala (quantity):</label><br>
+        <input type="number" name="masala" min="0"><br><br>
+
+        <label>Notes:</label><br>
+        <textarea name="notes"></textarea><br><br>
+
+        <button type="submit">Submit Order</button>
+    </form>
+
+    <br>
+    <a href="/">Back to Home</a>
+</body>
+
+</html>
