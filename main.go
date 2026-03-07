@@ -34,6 +34,7 @@ func orderHandler(w http.ResponseWriter, r *http.Request) {
 func main() {
 	http.HandleFunc("/", homeHandler)
 	http.HandleFunc("/health", healthHandler)
+	http.Handle("/css/", http.StripPrefix("/css/", http.FileServer(http.Dir("web/css"))))
 	http.HandleFunc("/order", orderHandler)
 	http.HandleFunc("/products", productsHandler)
 

@@ -2,36 +2,150 @@
 <html>
 
 <head>
-    <title>Order - House of Lerusha</title>
+    <title>Place Your Order</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
-    <h1>Place Your Order 🍛</h1>
 
-    <form method="POST" action="/order">
-        <label>Name:</label><br>
-        <input type="text" name="name" required><br><br>
+    <nav class="navbar">
+        <div class="nav-logo"> House of Lerusha
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="products">View our Products</a>
+            <a href="/order">Place your Order</a>
+        </div>
+    </nav>
+    <h1>House Of Lerusha Orders</h1>
 
-        <label>Email:</label><br>
-        <input type="email" name="email" required><br><br>
+    <div class=" container ">
 
-        <label>Soji (quantity):</label><br>
-        <input type="number" name="soji" min="0"><br><br>
+        <form action="/submit-order " method="POST ">
 
-        <label>Samosas (quantity):</label><br>
-        <input type="number" name="samosas" min="0"><br><br>
+            <!-- Customer Details Card -->
 
-        <label>Masala (quantity):</label><br>
-        <input type="number" name="masala" min="0"><br><br>
+            <div class="product-card ">
 
-        <label>Notes:</label><br>
-        <textarea name="notes"></textarea><br><br>
+                <h2>Customer Details</h2>
 
-        <button type="submit">Submit Order</button>
-    </form>
+                <label>Name</label>
+                <input type="text " name="name " required>
 
-    <br>
-    <a href="/">Back to Home</a>
+                <label>Contact Number</label>
+                <input type="text " name="phone " required>
+
+            </div>
+
+
+            <!-- Soji Card -->
+
+            <div class="product-card ">
+
+                <h2>Soji</h2>
+
+                <label>100ml (1 serving)</label>
+                <select name="soji_100 ">
+<option value="0 ">0</option>
+<option>1</option>
+<option>2</option>
+</select>
+
+                <label>
+<input type="checkbox " name="soji_100_almonds ">
+Add Almond Topping
+</label>
+
+                <br><br>
+
+                <label>400ml (4 servings)</label>
+                <select name="soji_400 ">
+<option value="0 ">0</option>
+<option>1</option>
+<option>2</option>
+</select>
+
+                <label>
+<input type="checkbox " name="soji_400_almonds ">
+Add Almond Topping
+</label>
+
+            </div>
+
+
+            <!-- Samoosa Card -->
+
+            <div class="product-card ">
+
+                <h2>Samoosa (Sold Per Dozen)</h2>
+
+                <label>Cheese & Sweetcorn</label>
+                <select name="samoosa_cheese ">
+<option value="0 ">0</option>
+<option>1</option>
+<option>2</option>
+</select>
+
+                <label>Potato</label>
+                <select name="samoosa_potato ">
+<option value="0 ">0</option>
+<option>1</option>
+<option>2</option>
+</select>
+
+                <label>Lamb Mince</label>
+                <select name="samoosa_lamb ">
+<option value="0 ">0</option>
+<option>1</option>
+<option>2</option>
+</select>
+
+                <label>Chicken Mince</label>
+                <select name="samoosa_chicken ">
+<option value="0 ">0</option>
+<option>1</option>
+<option>2</option>
+</select>
+
+                <label>Beef Mince</label>
+                <select name="samoosa_beef ">
+<option value="0 ">0</option>
+<option>1</option>
+<option>2</option>
+</select>
+
+            </div>
+
+
+            <!-- Masala Card -->
+
+            <div class="product-card ">
+
+                <h2>All-In-One Masala</h2>
+
+                <label>50g</label>
+                <select name="masala_50 ">
+<option value="0 ">0</option>
+<option>1</option>
+<option>2</option>
+</select>
+
+                <label>100g</label>
+                <select name="masala_100 ">
+<option value="0 ">0</option>
+<option>1</option>
+<option>2</option>
+</select>
+
+            </div>
+
+
+            <button type="submit ">Submit Order</button>
+
+        </form>
+
+    </div>
+
 </body>
 
 </html>

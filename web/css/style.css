@@ -1,0 +1,124 @@
+/* ===== PAGE BACKGROUND ===== */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* amber spice gradient */
+    background: linear-gradient(135deg, #8b2e2e, #c75b12, #f0a500);
+    color: #333;
+}
+
+
+/* mehndi style pattern overlay */
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("https://transparenttextures.com/patterns/flowers.png");
+    opacity: 0.7;
+    z-index: -1;
+}
+
+
+/* ===== NAVIGATION BAR ===== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #8b2e2e;
+    padding: 15px 40px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.nav-logo {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #f0a500;
+}
+
+
+/* ===== MAIN PAGE CONTAINER ===== */
+
+.container {
+    width: 80%;
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ===== PRODUCT CARDS ===== */
+
+.product-card {
+    background: #fff8f0;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    border-left: 6px solid #c75b12;
+    box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ===== HEADINGS ===== */
+
+h1 {
+    text-align: center;
+    color: white;
+    margin-top: 40px;
+}
+
+h2 {
+    color: #8b2e2e;
+    margin-bottom: 10px;
+}
+
+
+/* ===== FORM INPUTS ===== */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+
+/* ===== BUTTON ===== */
+
+button {
+    background: #8b2e2e;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c75b12;
+}
