@@ -122,3 +122,75 @@ button {
 button:hover {
     background: #c75b12;
 }
+
+
+/* Confirmation Page Styling */
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #8B0000, #FF7A00, #FFD580);
+    margin: 0;
+    color: #333;
+}
+
+
+/* Center container */
+
+.container {
+    max-width: 500px;
+    margin: 80px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Heading */
+
+.container h1 {
+    color: #8B0000;
+    margin-bottom: 20px;
+}
+
+
+/* Text */
+
+.container p {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+
+/* Button */
+
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #FF7A00;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #e66a00;
+}
+
+
+/* Navbar (if not already styled) */
+
+.navbar {
+    background: #8B0000;
+    color: white;
+    padding: 15px 20px;
+    font-weight: bold;
+}
+
+.container h1 {
+    color: #222;
+}

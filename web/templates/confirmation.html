@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Order Confirmed</title>
+    <link rel="stylesheet" href="/web/css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">House Of Lerusha</div>
+    </nav>
+
+    <div class="container">
+
+        <h1 style="margin-top:15px; font-style: italic; color: #080505;">
+            Thank You for Your Order! 💛
+        </h1>
+
+        <p id="customerName"></p>
+        <p id="totalPrice"></p>
+        <p id="collectionDate"></p>
+
+        <p style="margin-top:15px; font-style: italic; color: #777;">
+            Your delicious order is being prepared with love 🌶️
+        </p>
+
+        <a href="/" class="btn">Back to Home</a>
+
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        document.getElementById("customerName").innerText =
+            "Customer: " + params.get("name");
+
+        document.getElementById("totalPrice").innerText =
+            "Total To Pay: R" + params.get("total");
+
+        document.getElementById("collectionDate").innerText =
+            "Collection Date: " + params.get("date");
+    </script>
+
+
+
+</body>
+
+</html>
