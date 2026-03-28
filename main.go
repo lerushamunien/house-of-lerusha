@@ -1,9 +1,12 @@
 package main
 
 import (
+	"html"
+	"strings"
 	"database/sql"
 	"fmt"
 	"log"
+	"os"
 	"net/http"
 	"net/smtp"
 	"strconv"
@@ -52,6 +55,7 @@ CREATE TABLE IF NOT EXISTS orders (
 	http.HandleFunc("/order", orderHandler)
 	http.HandleFunc("/submit-order", submitOrderHandler)
 	http.HandleFunc("/confirmation", confirmationHandler)
+	http.HandleFunc("/admin", adminHandler)
 
 	//start server
 	fmt.Println("Server running on http://localhost:8080")
@@ -158,6 +162,189 @@ Notes: %s
 
 func confirmationHandler(w http.ResponseWriter, r *http.Request) {
 	http.ServeFile(w, r, "web/templates/confirmation.html")
+}
+
+func adminHandler(w http.ResponseWriter, r *http.Request) {
+
+	rows, err := db.Query(`
+        SELECT customer_name, phone, total_price,
+        soji_100, soji_100_almonds,
+        soji_400, soji_400_almonds,
+        samoosa_cheese, samoosa_potato, samoosa_lamb,
+        samoosa_chicken, samoosa_beef,
+        masala_50, masala_100
+        FROM orders ORDER BY id DESC`)
+	if err != nil {
+		http.Error(w, err.Error(), 500)
+		return
+	}
+	defer rows.Close()
+
+	// Totals
+	var totalSoji100, totalSoji400 int
+	var totalSoji100Almonds, totalSoji400Almonds int
+	var totalCheese, totalPotato, totalLamb, totalChicken, totalBeef int
+	var totalMasala50, totalMasala100 int
+
+	var tableRows string
+
+	for rows.Next() {
+		var name, phone string
+		var total float64
+		var soji100, soji400 int
+		var soji100Almonds, soji400Almonds bool
+		var cheese, potato, lamb, chicken, beef int
+		var masala50, masala100 int
+
+		err := rows.Scan(
+			&name, &phone, &total,
+			&soji100, &soji100Almonds,
+			&soji400, &soji400Almonds,
+			&cheese, &potato, &lamb,
+			&chicken, &beef,
+			&masala50, &masala100,
+		)
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+
+		totalSoji100 += soji100
+		totalSoji400 += soji400
+		if soji100Almonds {
+			totalSoji100Almonds += soji100
+		}
+		if soji400Almonds {
+			totalSoji400Almonds += soji400
+		}
+		totalCheese += cheese
+		totalPotato += potato
+		totalLamb += lamb
+		totalChicken += chicken
+		totalBeef += beef
+		totalMasala50 += masala50
+		totalMasala100 += masala100
+
+		// Helper to render almond pill
+		almondPill := func(has bool) string {
+			if has {
+				return `<span class="almond-pill">🌰 almonds</span>`
+			}
+			return ""
+		}
+
+		// Helper to render an order detail line (only if qty > 0)
+		detailLine := func(label string, qty int) string {
+			if qty == 0 {
+				return ""
+			}
+			return fmt.Sprintf(`<div class="order-detail-line"><span>%s</span><span>%d</span></div>`, label, qty)
+		}
+
+		soji100Line := ""
+		if soji100 > 0 {
+			soji100Line = fmt.Sprintf(
+				`<div class="order-detail-line"><span>Soji 100ml %s</span><span>%d</span></div>`,
+				almondPill(soji100Almonds), soji100,
+			)
+		}
+		soji400Line := ""
+		if soji400 > 0 {
+			soji400Line = fmt.Sprintf(
+				`<div class="order-detail-line"><span>Soji 400ml %s</span><span>%d</span></div>`,
+				almondPill(soji400Almonds), soji400,
+			)
+		}
+
+		tableRows += fmt.Sprintf(`
+		<tr>
+			<td>
+				<div class="td-name">%s</div>
+			</td>
+			<td>
+				<div class="td-phone">%s</div>
+			</td>
+			<td>
+				%s
+				%s
+				%s
+				%s
+				%s
+				%s
+				%s
+				%s
+				%s
+			</td>
+			<td>
+				<div class="td-total">R%.2f</div>
+			</td>
+		</tr>`,
+			html.EscapeString(name),
+			html.EscapeString(phone),
+			soji100Line,
+			soji400Line,
+			detailLine("🧀 Cheese (doz)", cheese),
+			detailLine("🥔 Potato (doz)", potato),
+			detailLine("🐑 Lamb (doz)", lamb),
+			detailLine("🍗 Chicken (doz)", chicken),
+			detailLine("🥩 Beef (doz)", beef),
+			detailLine("Masala 50g", masala50),
+			detailLine("Masala 100g", masala100),
+			total,
+		)
+	}
+
+	// Read the dashboard template from disk (or embed it with go:embed).
+	// Using os.ReadFile here — swap to embed.FS for production.
+	tmplBytes, err := os.ReadFile("web/templates/admindashboard.html")
+	if err != nil {
+		http.Error(w, "dashboard template missing: "+err.Error(), 500)
+		return
+	}
+	page := string(tmplBytes)
+
+	
+// Hidden data spans that the JS reads for the expandable stat cards
+	hiddenData := fmt.Sprintf(`
+	<span id="data-soji100"   style="display:none">%d</span>
+	<span id="data-soji400"   style="display:none">%d</span>
+	<span id="data-soji100a"  style="display:none">%d</span>
+	<span id="data-soji400a"  style="display:none">%d</span>
+	<span id="data-cheese"    style="display:none">%d</span>
+	<span id="data-potato"    style="display:none">%d</span>
+	<span id="data-lamb"      style="display:none">%d</span>
+	<span id="data-chicken"   style="display:none">%d</span>
+	<span id="data-beef"      style="display:none">%d</span>
+	<span id="data-masala50"  style="display:none">%d</span>
+	<span id="data-masala100" style="display:none">%d</span>`,
+		totalSoji100, totalSoji400,
+		totalSoji100Almonds, totalSoji400Almonds,
+		totalCheese, totalPotato, totalLamb, totalChicken, totalBeef,
+		totalMasala50, totalMasala100,
+	)
+
+	// Replace template placeholders
+	replacements := map[string]string{
+		"{{ORDERS_ROWS}}":          tableRows + hiddenData,
+		"{{TOTAL_SOJI100}}":        fmt.Sprintf("%d", totalSoji100),
+		"{{TOTAL_SOJI100_ALMONDS}}": fmt.Sprintf("%d", totalSoji100Almonds),
+		"{{TOTAL_SOJI400}}":        fmt.Sprintf("%d", totalSoji400),
+		"{{TOTAL_SOJI400_ALMONDS}}": fmt.Sprintf("%d", totalSoji400Almonds),
+		"{{TOTAL_CHEESE}}":         fmt.Sprintf("%d", totalCheese),
+		"{{TOTAL_POTATO}}":         fmt.Sprintf("%d", totalPotato),
+		"{{TOTAL_LAMB}}":           fmt.Sprintf("%d", totalLamb),
+		"{{TOTAL_CHICKEN}}":        fmt.Sprintf("%d", totalChicken),
+		"{{TOTAL_BEEF}}":           fmt.Sprintf("%d", totalBeef),
+		"{{TOTAL_MASALA50}}":       fmt.Sprintf("%d", totalMasala50),
+		"{{TOTAL_MASALA100}}":      fmt.Sprintf("%d", totalMasala100),
+	}
+
+	for placeholder, value := range replacements {
+		page = strings.ReplaceAll(page, placeholder, value)
+	}
+
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Write([]byte(page))
 }
 
 // Email function
