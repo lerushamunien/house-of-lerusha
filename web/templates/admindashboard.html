@@ -446,6 +446,100 @@
             border-radius: 4px;
             margin-left: .3rem;
         }
+        /* ── SETTINGS ── */
+        
+        .settings-section {
+            background: var(--panel);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 1.4rem 1.6rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .settings-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+        }
+        
+        .settings-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: .4rem;
+        }
+        
+        .settings-note {
+            font-size: .78rem;
+            color: var(--dust);
+            margin-bottom: 1.2rem;
+        }
+        
+        .settings-form {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+        
+        .settings-row {
+            display: flex;
+            flex-direction: column;
+            gap: .35rem;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .settings-row label {
+            font-family: 'DM Mono', monospace;
+            font-size: .68rem;
+            color: var(--dust);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+        
+        .settings-row input {
+            padding: .55rem .9rem;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .88rem;
+            background: var(--cream);
+            color: var(--ink);
+            transition: border-color .2s;
+        }
+        
+        .settings-row input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        
+        .settings-save-btn {
+            padding: .58rem 1.4rem;
+            background: var(--ink);
+            color: var(--gold);
+            border: 1.5px solid var(--gold);
+            border-radius: 8px;
+            font-family: 'DM Mono', monospace;
+            font-size: .78rem;
+            letter-spacing: .06em;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background .2s, color .2s;
+        }
+        
+        .settings-save-btn:hover {
+            background: var(--gold);
+            color: var(--ink);
+        }
         /* ── FOOTER ── */
         
         footer {
@@ -533,6 +627,7 @@
         <div style="display:flex;align-items:center;gap:2rem">
             <div class="nav-logo">House of Lerusha</div>
             <a href="/stats" style="font-family:'DM Mono',monospace;font-size:.72rem;color:#8a6a40;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:.3rem .7rem;border-radius:6px;transition:color .2s;background:rgba(201,151,58,.08)">📈 View Stats</a>
+            <a href="#settings" style="font-family:'DM Mono',monospace;font-size:.72rem;color:#8a6a40;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:.3rem .7rem;border-radius:6px;transition:color .2s;background:rgba(201,151,58,.08)">⚙️ Settings</a>
         </div>
         <div class="nav-badge">⚡ Admin Portal</div>
     </nav>
@@ -632,6 +727,11 @@
         </div>
         <!-- /totals-grid -->
 
+        <!-- ── SETTINGS ── -->
+        <div id="settings">
+            {{SETTINGS_FORM}}
+        </div>
+
         <!-- ── ORDERS TABLE ── -->
         <div class="orders-table-wrap">
             <div class="orders-table-header">
@@ -681,5 +781,3 @@
     </script>
 
 </body>
-
-</html>
