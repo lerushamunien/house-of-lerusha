@@ -1,151 +1,1027 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>Place Your Order</title>
-    <link rel="stylesheet" href="/web/css/style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order · House of Lerusha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+         :root {
+            --cream: #fdf8f4;
+            --cream-dk: #f5ebe0;
+            --rose: #c2607a;
+            --rose-lt: #d4849a;
+            --rose-dk: #a04060;
+            --blush: #f0cdd6;
+            --copper: #b5713a;
+            --copper-lt: #d4956a;
+            --ink: #2a1518;
+            --dust: #8a5a62;
+            --border: #e8cdd2;
+            --white: #fffcfb;
+            --disabled: #b8a8a8;
+            --green: #4a7a42;
+        }
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+        
+        html {
+            scroll-behavior: smooth
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            overflow-x: hidden;
+            min-height: 100vh
+        }
+        
+        .mehndi-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden
+        }
+        
+        .mehndi-bg svg {
+            width: 100%;
+            height: 100%
+        }
+        
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2.5rem;
+            background: rgba(253, 248, 244, .94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border)
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: .6rem
+        }
+        
+        .nav-back {
+            font-size: .72rem;
+            letter-spacing: .08em;
+            color: var(--dust);
+            text-decoration: none;
+            transition: color .2s
+        }
+        
+        .nav-back:hover {
+            color: var(--rose)
+        }
+        
+        .nav-sep {
+            color: var(--border)
+        }
+        
+        .nav-wordmark {
+            font-family: 'Abril Fatface', serif;
+            font-size: 1rem;
+            color: var(--ink);
+            text-decoration: none
+        }
+        
+        .nav-right {
+            font-size: .78rem;
+            color: var(--dust);
+            display: flex;
+            align-items: center;
+            gap: .4rem
+        }
+        
+        .avail-badge {
+            font-size: .62rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: .25rem .65rem;
+            border-radius: 2rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        .avail-badge.open {
+            background: rgba(74, 122, 66, .12);
+            color: #4a7a42;
+        }
+        
+        .avail-badge.closed {
+            background: rgba(138, 90, 98, .1);
+            color: var(--disabled);
+        }
+        
+        .card-collection {
+            font-size: .65rem;
+            color: var(--dust);
+            margin-top: .2rem;
+        }
+        
+        .card-collection span {
+            color: var(--rose);
+            font-weight: 500;
+        }
+        
+        .card-controls {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .qty-wrap {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+        
+        .qty-label {
+            font-size: .72rem;
+            color: var(--dust);
+        }
+        
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border);
+            background: var(--cream);
+            color: var(--ink);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .15s, border-color .15s;
+        }
+        
+        .qty-btn:hover {
+            background: var(--blush);
+            border-color: var(--rose-lt);
+        }
+        
+        .qty-num {
+            font-weight: 500;
+            font-size: .95rem;
+            min-width: 22px;
+            text-align: center;
+        }
+        
+        .almond-toggle {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            font-size: .76rem;
+            color: var(--dust);
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .almond-toggle input {
+            display: none;
+        }
+        
+        .toggle-pill {
+            width: 36px;
+            height: 20px;
+            border-radius: 10px;
+            background: var(--border);
+            position: relative;
+            transition: background .2s;
+            flex-shrink: 0;
+        }
+        
+        .toggle-pill::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--white);
+            transition: transform .2s;
+        }
+        
+        .almond-toggle input:checked+.toggle-pill {
+            background: var(--rose);
+        }
+        
+        .almond-toggle input:checked+.toggle-pill::after {
+            transform: translateX(16px);
+        }
+        
+        .cart-count {
+            background: var(--rose);
+            color: var(--white);
+            font-size: .62rem;
+            font-weight: 500;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+        
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem 5rem;
+            display: grid;
+            grid-template-columns: 1fr 370px;
+            gap: 2.5rem;
+            align-items: start
+        }
+        
+        .page-title {
+            font-family: 'Abril Fatface', serif;
+            font-size: 2.2rem;
+            color: var(--ink);
+            margin-bottom: .3rem
+        }
+        
+        .page-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--dust);
+            margin-bottom: 2rem
+        }
+        
+        .section-label {
+            font-size: .68rem;
+            letter-spacing: .26em;
+            text-transform: uppercase;
+            color: var(--copper);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: .8rem
+        }
+        
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border), transparent)
+        }
+        
+        .product-card {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: 18px;
+            padding: 1.4rem 1.6rem;
+            margin-bottom: 1rem;
+            transition: box-shadow .2s, border-color .2s;
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp .5s ease both
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--rose), var(--copper-lt));
+            border-radius: 4px 0 0 4px
+        }
+        
+        .product-card.disabled {
+            opacity: .5;
+            background: #faf5f5
+        }
+        
+        .product-card.disabled::before {
+            background: var(--disabled)
+        }
+        
+        .product-card:not(.disabled):hover {
+            box-shadow: 0 4px 24px rgba(194, 96, 122, .12);
+            border-color: var(--rose-lt)
+        }
+        
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem
+        }
+        
+        .card-info {
+            flex: 1
+        }
+        
+        .card-name {
+            font-family: 'Abril Fatface', serif;
+            font-size: 1.1rem;
+            color: var(--ink);
+            margin-bottom: .2rem
+        }
+        
+        .card-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: .92rem;
+            color: var(--dust);
+            margin-bottom: .4rem;
+            line-height: 1.5
+        }
+        
+        .card-price {
+            font-size: .82rem;
+            font-weight: 500;
+            color: var(--copper)
+        }
+        
+        .card-collection {
+            font-size: .65rem;
+            color: var(--dust);
+            margin-top: .2rem
+        }
+        
+        .card-collection span {
+            color: var(--rose);
+            font-weight: 500
+        }
+        
+        .avail-badge {
+            font-size: .62rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: .25rem .65rem;
+            border-radius: 2rem;
+            white-space: nowrap;
+            flex-shrink: 0
+        }
+        
+        .avail-badge.open {
+            background: rgba(74, 122, 66, .12);
+            color: var(--green)
+        }
+        
+        .avail-badge.closed {
+            background: rgba(138, 90, 98, .1);
+            color: var(--disabled)
+        }
+        
+        .card-controls {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            margin-top: 1rem;
+            flex-wrap: wrap
+        }
+        
+        .qty-wrap {
+            display: flex;
+            align-items: center;
+            gap: .5rem
+        }
+        
+        .qty-label {
+            font-size: .72rem;
+            color: var(--dust)
+        }
+        
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border);
+            background: var(--cream);
+            color: var(--ink);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .15s, border-color .15s
+        }
+        
+        .qty-btn:hover:not(:disabled) {
+            background: var(--blush);
+            border-color: var(--rose-lt)
+        }
+        
+        .qty-btn:disabled {
+            opacity: .35;
+            cursor: default
+        }
+        
+        .qty-num {
+            font-weight: 500;
+            font-size: .95rem;
+            min-width: 22px;
+            text-align: center
+        }
+        
+        .almond-toggle {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            font-size: .76rem;
+            color: var(--dust);
+            cursor: pointer;
+            user-select: none
+        }
+        
+        .almond-toggle input {
+            display: none
+        }
+        
+        .toggle-pill {
+            width: 36px;
+            height: 20px;
+            border-radius: 10px;
+            background: var(--border);
+            position: relative;
+            transition: background .2s;
+            flex-shrink: 0
+        }
+        
+        .toggle-pill::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--white);
+            transition: transform .2s
+        }
+        
+        .almond-toggle input:checked+.toggle-pill {
+            background: var(--rose)
+        }
+        
+        .almond-toggle input:checked+.toggle-pill::after {
+            transform: translateX(16px)
+        }
+        
+        .cart-panel {
+            position: sticky;
+            top: 80px;
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 4px 40px rgba(42, 21, 24, .08)
+        }
+        
+        .cart-head {
+            background: var(--ink);
+            padding: 1.1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+        
+        .cart-head-title {
+            font-family: 'Abril Fatface', serif;
+            font-size: 1.1rem;
+            color: var(--cream)
+        }
+        
+        .cart-head-sub {
+            font-size: .65rem;
+            color: #8a6a40;
+            letter-spacing: .08em
+        }
+        
+        .cart-body {
+            padding: 1.2rem 1.5rem
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 1.5rem .5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--dust)
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: .55rem 0;
+            border-bottom: 1px dashed var(--border);
+            font-size: .82rem;
+            gap: .5rem
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none
+        }
+        
+        .cart-item-name {
+            color: var(--ink);
+            font-weight: 500;
+            flex: 1;
+            line-height: 1.4
+        }
+        
+        .cart-item-price {
+            color: var(--copper);
+            font-weight: 500;
+            white-space: nowrap
+        }
+        
+        .cart-divider {
+            height: 1px;
+            background: var(--border);
+            margin: .8rem 0
+        }
+        
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: .3rem 0
+        }
+        
+        .cart-total-label {
+            font-family: 'Abril Fatface', serif;
+            font-size: 1rem;
+            color: var(--ink)
+        }
+        
+        .cart-total-val {
+            font-family: 'Abril Fatface', serif;
+            font-size: 1.4rem;
+            color: var(--rose-dk)
+        }
+        
+        .form-section {
+            margin-top: 1.2rem
+        }
+        
+        .form-group {
+            margin-bottom: .9rem
+        }
+        
+        .form-label {
+            display: block;
+            font-size: .65rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--dust);
+            margin-bottom: .35rem
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: .65rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .88rem;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s
+        }
+        
+        .form-input:focus {
+            border-color: var(--rose-lt);
+            box-shadow: 0 0 0 3px rgba(194, 96, 122, .1)
+        }
+        
+        .form-input::placeholder {
+            color: var(--disabled)
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--rose), var(--rose-dk));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .85rem;
+            font-weight: 500;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: .4rem;
+            box-shadow: 0 4px 20px rgba(194, 96, 122, .28);
+            transition: transform .2s, box-shadow .2s
+        }
+        
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 28px rgba(194, 96, 122, .38)
+        }
+        
+        .btn-submit:disabled {
+            opacity: .45;
+            cursor: default
+        }
+        
+        .form-note {
+            font-size: .7rem;
+            color: var(--dust);
+            text-align: center;
+            margin-top: .7rem;
+            line-height: 1.5
+        }
+        
+        .success-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(253, 248, 244, .97);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            flex-direction: column;
+            gap: 1rem
+        }
+        
+        .success-overlay.show {
+            display: flex
+        }
+        
+        .success-icon {
+            font-size: 3.5rem
+        }
+        
+        .success-title {
+            font-family: 'Abril Fatface', serif;
+            font-size: 2rem;
+            color: var(--ink)
+        }
+        
+        .success-msg {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--dust);
+            max-width: 380px;
+            line-height: 1.6
+        }
+        
+        .success-back {
+            margin-top: .5rem;
+            display: inline-block;
+            font-size: .78rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--rose);
+            text-decoration: none;
+            border-bottom: 1px solid var(--rose-lt);
+            padding-bottom: .15rem
+        }
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px)
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+        
+        .product-card:nth-child(1) {
+            animation-delay: .04s
+        }
+        
+        .product-card:nth-child(2) {
+            animation-delay: .09s
+        }
+        
+        .product-card:nth-child(3) {
+            animation-delay: .14s
+        }
+        
+        .product-card:nth-child(4) {
+            animation-delay: .19s
+        }
+        
+        .product-card:nth-child(5) {
+            animation-delay: .24s
+        }
+        
+        .product-card:nth-child(6) {
+            animation-delay: .29s
+        }
+        
+        .product-card:nth-child(7) {
+            animation-delay: .34s
+        }
+        
+        .product-card:nth-child(8) {
+            animation-delay: .39s
+        }
+        
+        .product-card:nth-child(9) {
+            animation-delay: .44s
+        }
+        
+        @media(max-width:860px) {
+            .page {
+                grid-template-columns: 1fr
+            }
+            .cart-panel {
+                position: static
+            }
+        }
+        
+        @media(max-width:540px) {
+            nav {
+                padding: 1rem 1.2rem
+            }
+            .page {
+                padding: 1.5rem 1rem 4rem
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <nav class="navbar">
-        <div class="nav-logo"> House of Lerusha
-        </div>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="products">View our Products</a>
-            <a href="/order">Place your Order</a>
-        </div>
-    </nav>
-    <h1>House Of Lerusha Orders</h1>
-
-    <div class=" container">
-
-        <form action="/submit-order" method="POST">
-
-            <!-- Customer Details Card -->
-
-            <div class="product-card">
-
-                <h2>Customer Details</h2>
-
-                <label>Name</label>
-                <input type="text" name="name" required>
-
-                <label>Contact Number</label>
-                <input type="text" name="phone" required>
-
-            </div>
-
-
-            <!-- Soji Card -->
-
-            <div class="product-card">
-
-                <h2>Soji</h2>
-
-                <label>100ml (1 serving)</label>
-                <select name="soji_100">
-<option value="0">0</option>
-<option>1</option>
-<option>2</option>
-</select>
-
-                <label>
-<input type="checkbox" name="soji_100_almonds">
-Add Almond Topping
-</label>
-
-                <br><br>
-
-                <label>400ml (4 servings)</label>
-                <select name="soji_400">
-<option value="0">0</option>
-<option>1</option>
-<option>2</option>
-</select>
-
-                <label>
-<input type="checkbox" name="soji_400_almonds">
-Add Almond Topping
-</label>
-
-            </div>
-
-
-            <!-- Samoosa Card -->
-
-            <div class="product-card">
-
-                <h2>Samoosa (Sold Per Dozen)</h2>
-
-                <label>Cheese & Sweetcorn</label>
-                <select name="samoosa_cheese">
-<option value="0">0</option>
-<option>1</option>
-<option>2</option>
-</select>
-
-                <label>Potato</label>
-                <select name="samoosa_potato">
-<option value="0">0</option>
-<option>1</option>
-<option>2</option>
-</select>
-
-                <label>Lamb Mince</label>
-                <select name="samoosa_lamb">
-<option value="0">0</option>
-<option>1</option>
-<option>2</option>
-</select>
-
-                <label>Chicken Mince</label>
-                <select name="samoosa_chicken">
-<option value="0">0</option>
-<option>1</option>
-<option>2</option>
-</select>
-
-                <label>Beef Mince</label>
-                <select name="samoosa_beef">
-<option value="0">0</option>
-<option>1</option>
-<option>2</option>
-</select>
-
-            </div>
-
-
-            <!-- Masala Card -->
-
-            <div class="product-card">
-
-                <h2>All-In-One Masala</h2>
-
-                <label>50g</label>
-                <select name="masala_50">
-<option value="0">0</option>
-<option>1</option>
-<option>2</option>
-</select>
-
-                <label>100g</label>
-                <select name="masala_100">
-<option value="0">0</option>
-<option>1</option>
-<option>2</option>
-</select>
-
-            </div>
-
-
-            <button type="submit">Submit Order</button>
-
-        </form>
-
+    <div class="mehndi-bg">
+        <svg viewBox="0 0 800 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <pattern id="mt" x="0" y="0" width="400" height="400" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#c2607a" stroke-opacity="0.07" stroke-width="1">
+          <circle cx="200" cy="200" r="188"/><circle cx="200" cy="200" r="165"/>
+          <circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="112"/>
+          <circle cx="200" cy="200" r="85"/><circle cx="200" cy="200" r="60"/>
+          <circle cx="200" cy="200" r="38"/><circle cx="200" cy="200" r="20"/>
+          <line x1="200" y1="12" x2="200" y2="388"/>
+          <line x1="12" y1="200" x2="388" y2="200"/>
+          <line x1="67" y1="67" x2="333" y2="333"/>
+          <line x1="333" y1="67" x2="67" y2="333"/>
+          <path d="M200 12 C235 75 235 115 200 200 C165 115 165 75 200 12Z"/>
+          <path d="M200 388 C235 325 235 285 200 200 C165 285 165 325 200 388Z"/>
+          <path d="M12 200 C75 235 115 235 200 200 C115 165 75 165 12 200Z"/>
+          <path d="M388 200 C325 235 285 235 200 200 C285 165 325 165 388 200Z"/>
+          <path d="M67 67 C108 118 122 142 200 200 C142 122 118 108 67 67Z"/>
+          <path d="M333 67 C292 118 278 142 200 200 C258 122 282 108 333 67Z"/>
+          <path d="M67 333 C108 282 122 258 200 200 C142 278 118 292 67 333Z"/>
+          <path d="M333 333 C292 282 278 258 200 200 C258 278 282 292 333 333Z"/>
+          <ellipse cx="200" cy="52" rx="10" ry="22"/>
+          <ellipse cx="200" cy="348" rx="10" ry="22"/>
+          <ellipse cx="52" cy="200" rx="22" ry="10"/>
+          <ellipse cx="348" cy="200" rx="22" ry="10"/>
+          <circle cx="200" cy="200" r="5"/>
+          <circle cx="200" cy="28" r="4"/><circle cx="200" cy="372" r="4"/>
+          <circle cx="28" cy="200" r="4"/><circle cx="372" cy="200" r="4"/>
+          <circle cx="80" cy="80" r="3.5"/><circle cx="320" cy="80" r="3.5"/>
+          <circle cx="80" cy="320" r="3.5"/><circle cx="320" cy="320" r="3.5"/>
+          <circle cx="0" cy="0" r="60"/><circle cx="0" cy="0" r="42"/>
+          <circle cx="400" cy="0" r="60"/><circle cx="400" cy="0" r="42"/>
+          <circle cx="0" cy="400" r="60"/><circle cx="0" cy="400" r="42"/>
+          <circle cx="400" cy="400" r="60"/><circle cx="400" cy="400" r="42"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#mt)"/>
+  </svg>
     </div>
 
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-icon">✦</div>
+        <div class="success-title">Order Received!</div>
+        <p class="success-msg">Thank you — your order has been placed. A confirmation has been sent to your email. We'll be in touch with collection details.</p>
+        <a href="/" class="success-back">← Back to Home</a>
+    </div>
+
+    <nav>
+        <div class="nav-left">
+            <a href="/" class="nav-back">← Home</a>
+            <span class="nav-sep">/</span>
+            <a href="/" class="nav-wordmark">House of Lerusha</a>
+        </div>
+        <div class="nav-right">🛒
+            <div class="cart-count" id="cartCount">0</div>
+        </div>
+    </nav>
+
+    <div class="page">
+        <div class="products-col">
+            <h1 class="page-title">Place Your Order</h1>
+            <p class="page-sub">Fresh, handmade — collected on your chosen date.</p>
+
+            <div class="section-label">🥟 Samoosas — per dozen</div>
+
+            {{SAMOOSA_CARDS}}
+
+            <div class="section-label" style="margin-top:2rem">🥣 Soji</div>
+
+            {{SOJI_CARDS}}
+
+            <div class="section-label" style="margin-top:2rem">🌶️ Masala</div>
+
+            {{MASALA_CARDS}}
+
+        </div>
+
+        <div class="cart-panel">
+            <div class="cart-head">
+                <div class="cart-head-title">Your Order</div>
+                <div class="cart-head-sub">Pay on collection</div>
+            </div>
+            <div class="cart-body">
+                <div id="cartEmpty" class="cart-empty">Your cart is empty —<br>add something above ✦</div>
+                <div id="cartItems" style="display:none"></div>
+                <div id="cartTotals" style="display:none">
+                    <div class="cart-divider"></div>
+                    <div class="cart-total-row">
+                        <div class="cart-total-label">Total</div>
+                        <div class="cart-total-val" id="cartTotal">R0</div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <div class="cart-divider"></div>
+                    <div class="form-group">
+                        <label class="form-label" for="custName">Your Name</label>
+                        <input class="form-input" id="custName" type="text" placeholder="Full name" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="custPhone">Contact Number</label>
+                        <input class="form-input" id="custPhone" type="tel" placeholder="082 123 4567" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="custEmail">Email Address</label>
+                        <input class="form-input" id="custEmail" type="email" placeholder="For your confirmation" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="custNotes">Notes (optional)</label>
+                        <input class="form-input" id="custNotes" type="text" placeholder="Allergies, requests…" />
+                    </div>
+                    <button class="btn-submit" id="submitBtn" onclick="submitOrder()" disabled>Place Order</button>
+                    <p class="form-note">Confirmation email sent on order. Payment on collection.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cart = {};
+
+        function renderCart() {
+            const items = document.getElementById('cartItems');
+            const empty = document.getElementById('cartEmpty');
+            const totals = document.getElementById('cartTotals');
+            const totalEl = document.getElementById('cartTotal');
+            const countEl = document.getElementById('cartCount');
+            const btn = document.getElementById('submitBtn');
+
+            const keys = Object.keys(cart).filter(k => cart[k].qty > 0);
+            let total = 0,
+                totalQty = 0;
+
+            if (!keys.length) {
+                items.style.display = 'none';
+                totals.style.display = 'none';
+                empty.style.display = 'block';
+                countEl.textContent = '0';
+                btn.disabled = true;
+                return;
+            }
+
+            empty.style.display = 'none';
+            items.style.display = 'block';
+            totals.style.display = 'block';
+
+            let html = '';
+            keys.forEach(k => {
+                const it = cart[k];
+                const lt = it.qty * it.unitPrice;
+                total += lt;
+                totalQty += it.qty;
+                const almondNote = it.almonds ? ' <span style="font-size:.68rem;color:var(--copper)">+ almonds</span>' : '';
+                html += `<div class="cart-item">
+        <div class="cart-item-name">${it.name}${almondNote}<br>
+          <span style="font-size:.7rem;color:var(--dust);font-weight:400">× ${it.qty}</span>
+        </div>
+        <div class="cart-item-price">R${lt}</div>
+      </div>`;
+            });
+
+            items.innerHTML = html;
+            totalEl.textContent = 'R' + total;
+            countEl.textContent = totalQty;
+
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const email = document.getElementById('custEmail').value.trim();
+            btn.disabled = !(name && phone && email && totalQty > 0);
+        }
+
+        function changeQty(id, name, unitPrice, delta) {
+            if (!cart[id]) cart[id] = {
+                name,
+                unitPrice,
+                qty: 0,
+                almonds: false,
+                basePrice: unitPrice
+            };
+            cart[id].qty = Math.max(0, cart[id].qty + delta);
+            document.getElementById('qty-' + id).textContent = cart[id].qty;
+            renderCart();
+        }
+
+        function toggleAlmonds(id, extra) {
+            const checked = document.getElementById('almond-' + id).checked;
+            if (!cart[id]) cart[id] = {
+                name: '',
+                qty: 0,
+                almonds: false,
+                basePrice: 0,
+                unitPrice: 0
+            };
+            cart[id].almonds = checked;
+            cart[id].unitPrice = cart[id].basePrice + (checked ? extra : 0);
+            renderCart();
+        }
+
+        ['custName', 'custPhone', 'custEmail'].forEach(id => {
+            document.getElementById(id).addEventListener('input', renderCart);
+        });
+
+        async function submitOrder() {
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const email = document.getElementById('custEmail').value.trim();
+            const notes = document.getElementById('custNotes').value.trim();
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Placing order…';
+
+            const items = Object.entries(cart)
+                .filter(([, v]) => v.qty > 0)
+                .map(([k, v]) => ({
+                    id: k,
+                    name: v.name,
+                    qty: v.qty,
+                    unitPrice: v.unitPrice,
+                    almonds: v.almonds || false
+                }));
+            const total = items.reduce((s, i) => s + i.qty * i.unitPrice, 0);
+
+            try {
+                const res = await fetch('/order', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        phone,
+                        email,
+                        notes,
+                        items,
+                        total
+                    })
+                });
+                if (res.ok) {
+                    document.getElementById('successOverlay').classList.add('show');
+                } else {
+                    alert('Something went wrong. Please try again.');
+                    btn.disabled = false;
+                    btn.textContent = 'Place Order';
+                }
+            } catch (e) {
+                alert('Could not connect. Please try again.');
+                btn.disabled = false;
+                btn.textContent = 'Place Order';
+            }
+        }
+    </script>
 </body>
 
 </html>

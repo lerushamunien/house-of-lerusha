@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reviews · House of Lerusha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+         :root {
+            --cream: #fdf8f4;
+            --cream-dk: #f5ebe0;
+            --rose: #c2607a;
+            --rose-lt: #d4849a;
+            --rose-dk: #a04060;
+            --blush: #f0cdd6;
+            --copper: #b5713a;
+            --ink: #2a1518;
+            --dust: #8a5a62;
+            --border: #e8cdd2;
+            --white: #fffcfb;
+            --star-on: #e8a020;
+            --star-off: #e8cdd2;
+        }
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+        
+        html {
+            scroll-behavior: smooth
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+        /* MEHNDI BG */
+        
+        .mehndi-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .mehndi-bg svg {
+            width: 100%;
+            height: 100%
+        }
+        /* NAV */
+        
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2.5rem;
+            background: rgba(253, 248, 244, .94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .nav-wordmark {
+            font-family: 'Abril Fatface', serif;
+            font-size: 1rem;
+            color: var(--ink);
+            text-decoration: none;
+        }
+        
+        .nav-link {
+            font-size: .72rem;
+            letter-spacing: .08em;
+            color: var(--dust);
+            text-decoration: none;
+            transition: color .2s;
+        }
+        
+        .nav-link:hover {
+            color: var(--rose)
+        }
+        /* PAGE */
+        
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem 6rem;
+        }
+        
+        .page-eyebrow {
+            font-size: .68rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: var(--copper);
+            margin-bottom: .8rem;
+            opacity: 0;
+            animation: riseIn .7s ease .1s forwards;
+        }
+        
+        .page-title {
+            font-family: 'Abril Fatface', serif;
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            color: var(--ink);
+            line-height: 1;
+            margin-bottom: .5rem;
+            opacity: 0;
+            animation: riseIn .8s ease .2s forwards;
+        }
+        
+        .page-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--dust);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            opacity: 0;
+            animation: riseIn .8s ease .3s forwards;
+        }
+        /* SUMMARY STRIP */
+        
+        .summary-strip {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: 18px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 30px rgba(42, 21, 24, .06);
+            opacity: 0;
+            animation: riseIn .7s ease .4s forwards;
+            transition: all .3s ease;
+        }
+        
+        .summary-score {
+            font-family: 'Abril Fatface', serif;
+            font-size: 3.5rem;
+            color: var(--rose);
+            line-height: 1;
+        }
+        
+        .summary-right {
+            display: flex;
+            flex-direction: column;
+            gap: .3rem
+        }
+        
+        .summary-stars {
+            display: flex;
+            gap: .2rem
+        }
+        
+        .summary-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: .95rem;
+            color: var(--dust);
+        }
+        
+        .summary-count {
+            font-size: .68rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--copper);
+        }
+        
+        .summary-product-name {
+            font-size: .78rem;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: .1rem;
+        }
+        
+        .summary-divider {
+            width: 1px;
+            height: 60px;
+            background: var(--border);
+        }
+        
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: .4rem;
+            flex: 1;
+            min-width: 180px
+        }
+        
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            font-size: .75rem;
+            color: var(--dust)
+        }
+        
+        .bar-track {
+            flex: 1;
+            height: 6px;
+            background: var(--cream-dk);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--rose-lt), var(--rose));
+            border-radius: 3px;
+            transition: width 1s cubic-bezier(.4, 0, .2, 1);
+            width: 0;
+        }
+        
+        .bar-num {
+            width: 20px;
+            text-align: right;
+            font-size: .7rem
+        }
+        /* FILTER SECTIONS */
+        
+        .filter-section {
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: riseIn .7s ease .5s forwards;
+        }
+        
+        .filter-label {
+            font-size: .62rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--copper);
+            margin-bottom: .55rem;
+            display: block;
+        }
+        
+        .filter-row {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: .42rem .95rem;
+            border: 1.5px solid var(--border);
+            border-radius: 30px;
+            background: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .74rem;
+            color: var(--dust);
+            cursor: pointer;
+            transition: all .18s;
+            letter-spacing: .03em;
+            white-space: nowrap;
+        }
+        
+        .filter-btn:hover {
+            background: #fdf0f3;
+            border-color: var(--rose-lt);
+            color: var(--rose-dk);
+        }
+        
+        .filter-btn.active {
+            background: var(--blush);
+            border-color: var(--rose-lt);
+            color: var(--rose-dk);
+            font-weight: 500;
+        }
+        
+        .filter-divider {
+            height: 1px;
+            background: var(--border);
+            margin: .9rem 0 1rem;
+            opacity: .6;
+        }
+        /* ACTIVE CONTEXT LABEL */
+        
+        .context-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: .92rem;
+            color: var(--dust);
+            margin-bottom: 1.2rem;
+            min-height: 1.4em;
+            transition: opacity .2s;
+        }
+        
+        .context-label strong {
+            font-style: normal;
+            color: var(--rose-dk);
+            font-weight: 400;
+            font-family: 'Abril Fatface', serif;
+        }
+        /* REVIEW GRID */
+        
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 1.2rem;
+        }
+        
+        .review-card {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            padding: 1.6rem 1.8rem;
+            box-shadow: 0 2px 24px rgba(42, 21, 24, .05);
+            opacity: 0;
+            animation: riseIn .6s ease both;
+            transition: transform .2s, box-shadow .2s;
+            display: flex;
+            flex-direction: column;
+            gap: .9rem;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 36px rgba(42, 21, 24, .1);
+        }
+        
+        .rc-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: .8rem
+        }
+        
+        .rc-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rose), var(--rose-dk));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Abril Fatface', serif;
+            font-size: 1rem;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+        
+        .rc-meta {
+            flex: 1
+        }
+        
+        .rc-name {
+            font-weight: 500;
+            font-size: .9rem;
+            color: var(--ink);
+            margin-bottom: .15rem;
+        }
+        
+        .rc-date {
+            font-size: .68rem;
+            color: var(--dust);
+            letter-spacing: .06em;
+        }
+        
+        .rc-stars {
+            display: flex;
+            gap: .15rem;
+            font-size: 1rem;
+        }
+        
+        .rc-title {
+            font-family: 'Abril Fatface', serif;
+            font-size: 1rem;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+        
+        .rc-comment {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--dust);
+            line-height: 1.7;
+            font-style: italic;
+        }
+        
+        .rc-products {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem;
+            padding-top: .6rem;
+            border-top: 1px solid var(--cream-dk);
+        }
+        
+        .rc-product-tag {
+            font-size: .68rem;
+            letter-spacing: .04em;
+            padding: .3rem .7rem;
+            border-radius: 20px;
+            color: var(--dust);
+            background: var(--cream-dk);
+            transition: background .2s, color .2s;
+        }
+        
+        .rc-product-tag.highlighted {
+            background: var(--blush);
+            color: var(--rose-dk);
+            font-weight: 500;
+        }
+        
+        .rc-product-stars {
+            font-size: .7rem;
+            color: var(--star-on);
+            margin-left: .2rem;
+        }
+        /* EMPTY */
+        
+        .empty {
+            text-align: center;
+            padding: 4rem 2rem;
+            display: none;
+        }
+        
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: .4
+        }
+        
+        .empty-msg {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            color: var(--dust);
+            font-size: 1.1rem;
+        }
+        /* CTA */
+        
+        .cta-band {
+            margin-top: 3rem;
+            text-align: center;
+            padding: 2.5rem;
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: 22px;
+            box-shadow: 0 2px 30px rgba(42, 21, 24, .06);
+            opacity: 0;
+            animation: riseIn .7s ease .8s forwards;
+        }
+        
+        .cta-title {
+            font-family: 'Abril Fatface', serif;
+            font-size: 1.6rem;
+            color: var(--ink);
+            margin-bottom: .5rem;
+        }
+        
+        .cta-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            color: var(--dust);
+            font-size: 1rem;
+            margin-bottom: 1.4rem;
+            line-height: 1.6;
+        }
+        
+        .cta-btn {
+            display: inline-block;
+            padding: .9rem 2rem;
+            background: linear-gradient(135deg, var(--rose), var(--rose-dk));
+            color: var(--white);
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: .82rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            box-shadow: 0 4px 24px rgba(194, 96, 122, .28);
+            transition: transform .2s, box-shadow .2s;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(194, 96, 122, .38);
+        }
+        
+        @keyframes riseIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px)
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+        
+        @media(max-width:600px) {
+            nav {
+                padding: 1rem 1.2rem
+            }
+            .page {
+                padding: 2rem 1rem 5rem
+            }
+            .review-grid {
+                grid-template-columns: 1fr
+            }
+            .summary-divider {
+                display: none
+            }
+            .summary-strip {
+                gap: 1rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mehndi-bg">
+        <svg viewBox="0 0 800 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <pattern id="mt" x="0" y="0" width="400" height="400" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#c2607a" stroke-opacity="0.07" stroke-width="1">
+          <circle cx="200" cy="200" r="188"/><circle cx="200" cy="200" r="165"/>
+          <circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="112"/>
+          <circle cx="200" cy="200" r="85"/><circle cx="200" cy="200" r="60"/>
+          <circle cx="200" cy="200" r="38"/><circle cx="200" cy="200" r="20"/>
+          <line x1="200" y1="12" x2="200" y2="388"/><line x1="12" y1="200" x2="388" y2="200"/>
+          <line x1="67" y1="67" x2="333" y2="333"/><line x1="333" y1="67" x2="67" y2="333"/>
+          <path d="M200 12 C235 75 235 115 200 200 C165 115 165 75 200 12Z"/>
+          <path d="M200 388 C235 325 235 285 200 200 C165 285 165 325 200 388Z"/>
+          <path d="M12 200 C75 235 115 235 200 200 C115 165 75 165 12 200Z"/>
+          <path d="M388 200 C325 235 285 235 200 200 C285 165 325 165 388 200Z"/>
+          <path d="M67 67 C108 118 122 142 200 200 C142 122 118 108 67 67Z"/>
+          <path d="M333 67 C292 118 278 142 200 200 C258 122 282 108 333 67Z"/>
+          <path d="M67 333 C108 282 122 258 200 200 C142 278 118 292 67 333Z"/>
+          <path d="M333 333 C292 282 278 258 200 200 C258 278 282 292 333 333Z"/>
+          <ellipse cx="200" cy="52" rx="10" ry="22"/><ellipse cx="200" cy="348" rx="10" ry="22"/>
+          <ellipse cx="52" cy="200" rx="22" ry="10"/><ellipse cx="348" cy="200" rx="22" ry="10"/>
+          <circle cx="200" cy="200" r="5"/>
+          <circle cx="200" cy="28" r="4"/><circle cx="200" cy="372" r="4"/>
+          <circle cx="28" cy="200" r="4"/><circle cx="372" cy="200" r="4"/>
+          <circle cx="80" cy="80" r="3.5"/><circle cx="320" cy="80" r="3.5"/>
+          <circle cx="80" cy="320" r="3.5"/><circle cx="320" cy="320" r="3.5"/>
+          <circle cx="0" cy="0" r="60"/><circle cx="0" cy="0" r="42"/>
+          <circle cx="400" cy="0" r="60"/><circle cx="400" cy="0" r="42"/>
+          <circle cx="0" cy="400" r="60"/><circle cx="0" cy="400" r="42"/>
+          <circle cx="400" cy="400" r="60"/><circle cx="400" cy="400" r="42"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#mt)"/>
+  </svg>
+    </div>
+
+    <nav>
+        <a href="/" class="nav-link">← Home</a>
+        <a href="/" class="nav-wordmark">House of Lerusha</a>
+        <a href="/leave-a-review.html" class="nav-link">Leave a Review →</a>
+    </nav>
+
+    <div class="page">
+        <div class="page-eyebrow">What our customers say</div>
+        <h1 class="page-title">Reviews</h1>
+        <p class="page-sub">Every samoosa made with love — here's what our community has to say.</p>
+
+        <!-- SUMMARY STRIP -->
+        <div class="summary-strip" id="summaryStrip">
+            <div class="summary-score" id="avgScore">—</div>
+            <div class="summary-right">
+                <div class="summary-product-name" id="summaryProductName" style="display:none"></div>
+                <div class="summary-stars" id="avgStars"></div>
+                <div class="summary-label" id="avgLabel">—</div>
+                <div class="summary-count" id="reviewCount">Loading…</div>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="bar-chart" id="barChart"></div>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filter-section">
+            <span class="filter-label">Filter by product</span>
+            <div class="filter-row" id="productFilters"></div>
+            <div class="filter-divider"></div>
+            <span class="filter-label">Filter by rating</span>
+            <div class="filter-row" id="starFilters">
+                <button class="filter-btn active" onclick="setStarFilter('all',this)">All Stars</button>
+                <button class="filter-btn" onclick="setStarFilter(5,this)">★★★★★ 5</button>
+                <button class="filter-btn" onclick="setStarFilter(4,this)">★★★★ 4</button>
+                <button class="filter-btn" onclick="setStarFilter(3,this)">★★★ 3</button>
+                <button class="filter-btn" onclick="setStarFilter(2,this)">★★ 1–2</button>
+            </div>
+        </div>
+
+        <div class="context-label" id="contextLabel"></div>
+
+        <div class="review-grid" id="reviewGrid"></div>
+        <div class="empty" id="emptyState">
+            <div class="empty-icon">✦</div>
+            <div class="empty-msg">No reviews match this filter yet.</div>
+        </div>
+
+        <div class="cta-band">
+            <div class="cta-title">Loved our food?</div>
+            <p class="cta-sub">Your words help others discover us — and mean everything to our family.</p>
+            <a href="/leave-a-review.html" class="cta-btn">Write a Review</a>
+        </div>
+    </div>
+
+    <script>
+        let REVIEWS = [];
+
+        async function loadReviews() {
+            try {
+                const res = await fetch('/api/reviews');
+                REVIEWS = await res.json();
+                buildProductFilters(REVIEWS);
+                render();
+            } catch (err) {
+                document.getElementById('reviewCount').textContent = 'Could not load reviews.';
+            }
+        }
+
+        loadReviews();
+        // ── STATE ──────────────────────────────────────────────────────────────────
+        let activeProduct = 'all';
+        let activeStars = 'all';
+
+        // ── BUILD PRODUCT FILTER BUTTONS ─────────────────────────────────────────
+        function buildProductFilters(reviews) {
+            const container = document.getElementById('productFilters');
+            container.innerHTML = ''; // clear any previous buttons
+
+            const allProducts = [...new Set(reviews.flatMap(r => r.products.map(p => p.name)))].sort();
+
+            const allBtn = document.createElement('button');
+            allBtn.className = 'filter-btn active';
+            allBtn.textContent = '✦ All Products';
+            allBtn.onclick = () => setProductFilter('all', allBtn);
+            container.appendChild(allBtn);
+
+            allProducts.forEach(p => {
+                const btn = document.createElement('button');
+                btn.className = 'filter-btn';
+                btn.textContent = p;
+                btn.onclick = () => setProductFilter(p, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        // ── FILTER SETTERS ────────────────────────────────────────────────────────
+        function setProductFilter(val, btn) {
+            activeProduct = val;
+            document.querySelectorAll('#productFilters .filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            render();
+        }
+
+        function setStarFilter(val, btn) {
+            activeStars = val;
+            document.querySelectorAll('#starFilters .filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            render();
+        }
+
+        // ── FILTER LOGIC ──────────────────────────────────────────────────────────
+        function getFiltered() {
+            let list = REVIEWS;
+            if (activeProduct !== 'all') {
+                list = list.filter(r => r.products.some(p => p.name === activeProduct));
+            }
+            if (activeStars !== 'all') {
+                if (activeStars <= 2) {
+                    list = list.filter(r => r.overallRating <= 2);
+                } else {
+                    list = list.filter(r => r.overallRating === activeStars);
+                }
+            }
+            return list;
+        }
+
+        // ── HELPERS ───────────────────────────────────────────────────────────────
+        function starsHTML(rating, size = '1rem') {
+            return [1, 2, 3, 4, 5].map(v =>
+                `<span style="font-size:${size};color:${v<=rating?'var(--star-on)':'var(--star-off)'}">★</span>`
+            ).join('');
+        }
+
+        function initials(name) {
+            return name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+        }
+
+        // ── SUMMARY ───────────────────────────────────────────────────────────────
+        function buildSummary(reviews) {
+            if (!reviews.length) {
+                document.getElementById('avgScore').textContent = '—';
+                document.getElementById('avgStars').innerHTML = '';
+                document.getElementById('avgLabel').textContent = '';
+                document.getElementById('reviewCount').textContent = 'No reviews';
+                document.getElementById('barChart').innerHTML = '';
+                document.getElementById('summaryProductName').style.display = 'none';
+                return;
+            }
+
+            // If filtering by product, use per-product ratings for the score
+            let scores;
+            if (activeProduct !== 'all') {
+                scores = reviews.map(r => {
+                    const p = r.products.find(p => p.name === activeProduct);
+                    return p ? p.rating : r.overallRating;
+                });
+                document.getElementById('summaryProductName').textContent = activeProduct;
+                document.getElementById('summaryProductName').style.display = 'block';
+            } else {
+                scores = reviews.map(r => r.overallRating);
+                document.getElementById('summaryProductName').style.display = 'none';
+            }
+
+            const avg = scores.reduce((s, v) => s + v, 0) / scores.length;
+            document.getElementById('avgScore').textContent = avg.toFixed(1);
+            document.getElementById('avgStars').innerHTML = starsHTML(Math.round(avg), '1.4rem');
+            document.getElementById('avgLabel').textContent = avg >= 4.5 ? 'Exceptional' : avg >= 4 ? 'Excellent' : avg >= 3 ? 'Good' : 'Fair';
+            document.getElementById('reviewCount').textContent =
+                `Based on ${reviews.length} review${reviews.length!==1?'s':''}`;
+
+            const counts = [5, 4, 3, 2, 1].map(s => scores.filter(v => v === s).length);
+            const max = Math.max(...counts, 1);
+            const barHTML = [5, 4, 3, 2, 1].map((s, i) => `
+    <div class="bar-row">
+      <span>${s}★</span>
+      <div class="bar-track"><div class="bar-fill" data-w="${(counts[i]/max*100).toFixed(1)}"></div></div>
+      <span class="bar-num">${counts[i]}</span>
+    </div>`).join('');
+            document.getElementById('barChart').innerHTML = barHTML;
+            // animate bars
+            requestAnimationFrame(() => {
+                document.querySelectorAll('.bar-fill').forEach(el => {
+                    el.style.width = el.dataset.w + '%';
+                });
+            });
+        }
+
+        // ── CONTEXT LABEL ─────────────────────────────────────────────────────────
+        function updateContextLabel(count) {
+            const label = document.getElementById('contextLabel');
+            const parts = [];
+            if (activeProduct !== 'all') parts.push(`<strong>${activeProduct}</strong>`);
+            if (activeStars !== 'all') {
+                const starText = activeStars <= 2 ? '1–2 stars' : `${activeStars} stars`;
+                parts.push(`${starText}`);
+            }
+            if (parts.length) {
+                label.innerHTML = `Showing ${count} review${count!==1?'s':''} for ${parts.join(' · ')}`;
+            } else {
+                label.innerHTML = `Showing all ${count} review${count!==1?'s':''}`;
+            }
+        }
+
+        // ── RENDER CARDS ──────────────────────────────────────────────────────────
+        function render() {
+            const filtered = getFiltered();
+            const grid = document.getElementById('reviewGrid');
+            const empty = document.getElementById('emptyState');
+
+            buildSummary(filtered);
+            updateContextLabel(filtered.length);
+
+            if (!filtered.length) {
+                grid.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+
+            grid.innerHTML = filtered.map((r, i) => `
+    <div class="review-card" style="animation-delay:${.05+i*.07}s">
+      <div class="rc-header">
+        <div class="rc-avatar">${initials(r.name)}</div>
+        <div class="rc-meta">
+          <div class="rc-name">${r.name}</div>
+          <div class="rc-date">${r.date}</div>
+        </div>
+        <div class="rc-stars">${starsHTML(r.overallRating)}</div>
+      </div>
+      <div class="rc-title">${r.title}</div>
+      <div class="rc-comment">"${r.comment}"</div>
+      ${r.products.length ? `
+      <div class="rc-products">
+        ${r.products.map(p=>`
+          <span class="rc-product-tag${activeProduct===p.name?' highlighted':''}">
+            ${p.name}<span class="rc-product-stars">${'★'.repeat(p.rating)}</span>
+          </span>`).join('')}
+      </div>` : ''}
+    </div>`).join('');
+}
+
+// loadReviews() above handles init after fetch completes
+    </script>
+</body>
+
+</html>
