@@ -1,0 +1,203 @@
+/* Styling for the /admin/reviews page (web/templates/adminreviews.html). */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fdf6ec;
+    color: #1a1208;
+    min-height: 100vh;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+    background: #1a1208;
+    border-bottom: 3px solid #c9973a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #c9973a;
+}
+
+.nav-links a {
+    font-size: .7rem;
+    color: #8a6a40;
+    text-decoration: none;
+    padding: .3rem .6rem;
+    border-radius: 6px;
+    margin-left: .4rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.nav-links a:hover {
+    color: #e8c06a;
+    background: rgba(201, 151, 58, .1);
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: .3rem;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin: 2rem 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+h2::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #e5d5b8, transparent);
+}
+
+
+/* Review cards (built per-row in adminReviewsHandler, see reviews.go) */
+
+.review-card {
+    background: #fff9f0;
+    border: 1.5px solid #e8cdd2;
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.review-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: .5rem;
+}
+
+.review-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #2a1518;
+}
+
+.review-card-email {
+    font-size: .72rem;
+    color: #8a5a62;
+    font-weight: 400;
+}
+
+.review-card-date {
+    font-size: .68rem;
+    color: #8a5a62;
+    margin-top: .1rem;
+}
+
+.review-card-rating-row {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.review-card-stars {
+    color: #e8a020;
+}
+
+.review-card-title {
+    font-weight: 500;
+    font-size: .9rem;
+    color: #2a1518;
+    margin-bottom: .3rem;
+}
+
+.review-card-comment {
+    font-size: .85rem;
+    color: #5a3a42;
+    line-height: 1.6;
+    margin-bottom: .5rem;
+}
+
+.review-product-line {
+    font-size: .78rem;
+    color: #8a5a62;
+    padding: .1rem 0;
+}
+
+.review-product-line .stars {
+    color: #c9973a;
+}
+
+.review-status-badge {
+    font-size: .62rem;
+    padding: .2rem .6rem;
+    border-radius: 2rem;
+}
+
+.review-status-badge.approved {
+    background: rgba(74, 122, 66, .12);
+    color: #4a7a42;
+}
+
+.review-status-badge.pending {
+    background: rgba(181, 113, 58, .12);
+    color: #b5713a;
+}
+
+.review-pending-count {
+    background: #b5713a;
+    color: #fff;
+    font-size: .65rem;
+    padding: .15rem .5rem;
+    border-radius: 2rem;
+}
+
+.review-action-buttons {
+    display: flex;
+    gap: .5rem;
+    margin-top: .8rem;
+}
+
+.review-action-buttons button {
+    border: none;
+    padding: .4rem 1rem;
+    border-radius: 8px;
+    font-size: .75rem;
+    cursor: pointer;
+    color: #fff;
+}
+
+.review-action-buttons .approve-btn {
+    background: #4a7a42;
+}
+
+.review-action-buttons .reject-btn {
+    background: #b84a1e;
+}
+
+.review-empty-note {
+    font-style: italic;
+    color: #8a5a62;
+    padding: 1rem 0;
+}

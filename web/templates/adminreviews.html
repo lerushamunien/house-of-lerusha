@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Reviews · Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="/web/css/adminreviews.css" rel="stylesheet" />
+</head>
+
+<body>
+    <nav>
+        <div class="logo">House of Lerusha</div>
+        <div class="nav-links">
+            <a href="/admin">Dashboard</a>
+            <a href="/admin/reviews">Reviews</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h1>Reviews ⭐</h1>
+        <p style="font-size:.85rem;color:#7a6050;margin-bottom:.5rem">Approve or reject before they go live on the site.</p>
+        <h2>{{PENDING_LABEL}}</h2>
+        {{PENDING_HTML}}
+        <h2>Approved</h2>
+        {{APPROVED_HTML}}
+    </div>
+</body>
+
+</html>
