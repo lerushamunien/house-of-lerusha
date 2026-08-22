@@ -5,98 +5,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Order · House of Lerusha</title>
-    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="web/css/style.css" />
     <style>
-         :root {
-            --cream: #fdf8f4;
-            --cream-dk: #f5ebe0;
-            --rose: #c2607a;
-            --rose-lt: #d4849a;
-            --rose-dk: #a04060;
-            --blush: #f0cdd6;
-            --copper: #b5713a;
-            --copper-lt: #d4956a;
-            --ink: #2a1518;
-            --dust: #8a5a62;
-            --border: #e8cdd2;
-            --white: #fffcfb;
-            --disabled: #b8a8a8;
-            --green: #4a7a42;
-        }
-        
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0
-        }
-        
-        html {
-            scroll-behavior: smooth
-        }
-        
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--cream);
-            color: var(--ink);
-            overflow-x: hidden;
-            min-height: 100vh
-        }
-        
-        .mehndi-bg {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden
-        }
-        
-        .mehndi-bg svg {
-            width: 100%;
-            height: 100%
-        }
-        
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1rem 2.5rem;
-            background: rgba(253, 248, 244, .94);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border)
-        }
-        
         .nav-left {
             display: flex;
             align-items: center;
             gap: .6rem
-        }
-        
-        .nav-back {
-            font-size: .72rem;
-            letter-spacing: .08em;
-            color: var(--dust);
-            text-decoration: none;
-            transition: color .2s
-        }
-        
-        .nav-back:hover {
-            color: var(--rose)
-        }
-        
-        .nav-sep {
-            color: var(--border)
-        }
-        
-        .nav-wordmark {
-            font-family: 'Abril Fatface', serif;
-            font-size: 1rem;
-            color: var(--ink);
-            text-decoration: none
         }
         
         .nav-right {
@@ -105,127 +19,6 @@
             display: flex;
             align-items: center;
             gap: .4rem
-        }
-        
-        .avail-badge {
-            font-size: .62rem;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            padding: .25rem .65rem;
-            border-radius: 2rem;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        
-        .avail-badge.open {
-            background: rgba(74, 122, 66, .12);
-            color: #4a7a42;
-        }
-        
-        .avail-badge.closed {
-            background: rgba(138, 90, 98, .1);
-            color: var(--disabled);
-        }
-        
-        .card-collection {
-            font-size: .65rem;
-            color: var(--dust);
-            margin-top: .2rem;
-        }
-        
-        .card-collection span {
-            color: var(--rose);
-            font-weight: 500;
-        }
-        
-        .card-controls {
-            display: flex;
-            align-items: center;
-            gap: .8rem;
-            margin-top: 1rem;
-            flex-wrap: wrap;
-        }
-        
-        .qty-wrap {
-            display: flex;
-            align-items: center;
-            gap: .5rem;
-        }
-        
-        .qty-label {
-            font-size: .72rem;
-            color: var(--dust);
-        }
-        
-        .qty-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 1.5px solid var(--border);
-            background: var(--cream);
-            color: var(--ink);
-            font-size: 1.1rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background .15s, border-color .15s;
-        }
-        
-        .qty-btn:hover {
-            background: var(--blush);
-            border-color: var(--rose-lt);
-        }
-        
-        .qty-num {
-            font-weight: 500;
-            font-size: .95rem;
-            min-width: 22px;
-            text-align: center;
-        }
-        
-        .almond-toggle {
-            display: flex;
-            align-items: center;
-            gap: .4rem;
-            font-size: .76rem;
-            color: var(--dust);
-            cursor: pointer;
-            user-select: none;
-        }
-        
-        .almond-toggle input {
-            display: none;
-        }
-        
-        .toggle-pill {
-            width: 36px;
-            height: 20px;
-            border-radius: 10px;
-            background: var(--border);
-            position: relative;
-            transition: background .2s;
-            flex-shrink: 0;
-        }
-        
-        .toggle-pill::after {
-            content: '';
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: var(--white);
-            transition: transform .2s;
-        }
-        
-        .almond-toggle input:checked+.toggle-pill {
-            background: var(--rose);
-        }
-        
-        .almond-toggle input:checked+.toggle-pill::after {
-            transform: translateX(16px);
         }
         
         .cart-count {
@@ -319,7 +112,7 @@
         }
         
         .product-card:not(.disabled):hover {
-            box-shadow: 0 4px 24px rgba(194, 96, 122, .12);
+            box-shadow: 0 4px 24px rgba(233, 133, 43, .12);
             border-color: var(--rose-lt)
         }
         
@@ -489,7 +282,7 @@
             border: 1.5px solid var(--border);
             border-radius: 22px;
             overflow: hidden;
-            box-shadow: 0 4px 40px rgba(42, 21, 24, .08)
+            box-shadow: 0 4px 40px rgba(74, 30, 12, .08)
         }
         
         .cart-head {
@@ -508,7 +301,7 @@
         
         .cart-head-sub {
             font-size: .65rem;
-            color: #8a6a40;
+            color: #c8960c;
             letter-spacing: .08em
         }
         
@@ -609,7 +402,7 @@
         
         .form-input:focus {
             border-color: var(--rose-lt);
-            box-shadow: 0 0 0 3px rgba(194, 96, 122, .1)
+            box-shadow: 0 0 0 3px rgba(233, 133, 43, .1)
         }
         
         .form-input::placeholder {
@@ -630,13 +423,13 @@
             text-transform: uppercase;
             cursor: pointer;
             margin-top: .4rem;
-            box-shadow: 0 4px 20px rgba(194, 96, 122, .28);
+            box-shadow: 0 4px 20px rgba(233, 133, 43, .28);
             transition: transform .2s, box-shadow .2s
         }
         
         .btn-submit:hover:not(:disabled) {
             transform: translateY(-1px);
-            box-shadow: 0 6px 28px rgba(194, 96, 122, .38)
+            box-shadow: 0 6px 28px rgba(233, 133, 43, .38)
         }
         
         .btn-submit:disabled {
@@ -657,7 +450,7 @@
             position: fixed;
             inset: 0;
             z-index: 200;
-            background: rgba(253, 248, 244, .97);
+            background: rgba(255, 241, 199, .95);
             backdrop-filter: blur(8px);
             align-items: center;
             justify-content: center;
@@ -771,46 +564,7 @@
 
 <body>
 
-    <div class="mehndi-bg">
-        <svg viewBox="0 0 800 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <pattern id="mt" x="0" y="0" width="400" height="400" patternUnits="userSpaceOnUse">
-        <g fill="none" stroke="#c2607a" stroke-opacity="0.07" stroke-width="1">
-          <circle cx="200" cy="200" r="188"/><circle cx="200" cy="200" r="165"/>
-          <circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="112"/>
-          <circle cx="200" cy="200" r="85"/><circle cx="200" cy="200" r="60"/>
-          <circle cx="200" cy="200" r="38"/><circle cx="200" cy="200" r="20"/>
-          <line x1="200" y1="12" x2="200" y2="388"/>
-          <line x1="12" y1="200" x2="388" y2="200"/>
-          <line x1="67" y1="67" x2="333" y2="333"/>
-          <line x1="333" y1="67" x2="67" y2="333"/>
-          <path d="M200 12 C235 75 235 115 200 200 C165 115 165 75 200 12Z"/>
-          <path d="M200 388 C235 325 235 285 200 200 C165 285 165 325 200 388Z"/>
-          <path d="M12 200 C75 235 115 235 200 200 C115 165 75 165 12 200Z"/>
-          <path d="M388 200 C325 235 285 235 200 200 C285 165 325 165 388 200Z"/>
-          <path d="M67 67 C108 118 122 142 200 200 C142 122 118 108 67 67Z"/>
-          <path d="M333 67 C292 118 278 142 200 200 C258 122 282 108 333 67Z"/>
-          <path d="M67 333 C108 282 122 258 200 200 C142 278 118 292 67 333Z"/>
-          <path d="M333 333 C292 282 278 258 200 200 C258 278 282 292 333 333Z"/>
-          <ellipse cx="200" cy="52" rx="10" ry="22"/>
-          <ellipse cx="200" cy="348" rx="10" ry="22"/>
-          <ellipse cx="52" cy="200" rx="22" ry="10"/>
-          <ellipse cx="348" cy="200" rx="22" ry="10"/>
-          <circle cx="200" cy="200" r="5"/>
-          <circle cx="200" cy="28" r="4"/><circle cx="200" cy="372" r="4"/>
-          <circle cx="28" cy="200" r="4"/><circle cx="372" cy="200" r="4"/>
-          <circle cx="80" cy="80" r="3.5"/><circle cx="320" cy="80" r="3.5"/>
-          <circle cx="80" cy="320" r="3.5"/><circle cx="320" cy="320" r="3.5"/>
-          <circle cx="0" cy="0" r="60"/><circle cx="0" cy="0" r="42"/>
-          <circle cx="400" cy="0" r="60"/><circle cx="400" cy="0" r="42"/>
-          <circle cx="0" cy="400" r="60"/><circle cx="0" cy="400" r="42"/>
-          <circle cx="400" cy="400" r="60"/><circle cx="400" cy="400" r="42"/>
-        </g>
-      </pattern>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#mt)"/>
-  </svg>
-    </div>
+    <div class="mehndi-bg" data-lerusha-mehndi></div>
 
     <div class="success-overlay" id="successOverlay">
         <div class="success-icon">✦</div>
@@ -829,6 +583,8 @@
             <div class="cart-count" id="cartCount">0</div>
         </div>
     </nav>
+
+    <div class="garland-toran" data-lerusha-garland></div>
 
     <div class="page">
         <div class="products-col">
@@ -889,6 +645,7 @@
         </div>
     </div>
 
+    <script src="web/js/theme.js"></script>
     <script>
         const cart = {};
 

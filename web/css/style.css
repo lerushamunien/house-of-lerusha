@@ -1,249 +1,232 @@
-/* ===== PAGE BACKGROUND ===== */
+/* ============================================================
+   House of Lerusha — Shared Theme
+   Link this on every page:
+     <link rel="stylesheet" href="assets/theme.css" />
+   Pairs with assets/theme.js, which injects the mehndi
+   background and marigold garland markup automatically.
+   ============================================================ */
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── COLOR TOKENS ── */
+
+:root {
+    --cream: #fdf6e6;
+    --cream-dk: #fbecc4;
+    --rose: #e9852b;
+    --rose-lt: #f6d774;
+    --rose-dk: #b85a0e;
+    --blush: #fbecc4;
+    --copper: #c8960c;
+    --copper-lt: #f6d774;
+    --gold-shimmer: #ffefc2;
+    --leaf: #7a9450;
+    --ink: #4a1e0c;
+    --dust: #8c5a26;
+    --border: #f0d28a;
+    --white: #fffdf6;
+    --disabled: #b8a8a8;
+    --green: #4a7a42;
+    --star-on: #d9a520;
+    --star-off: #f0d28a;
+}
+
+
+/* ── RESET & BASE ── */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    /* amber spice gradient */
-    background: linear-gradient(135deg, #8b2e2e, #c75b12, #f0a500);
-    color: #333;
 }
 
-
-/* mehndi style pattern overlay */
-
-body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url("https://transparenttextures.com/patterns/flowers.png");
-    opacity: 0.7;
-    z-index: -1;
+html {
+    scroll-behavior: smooth;
 }
-
-
-/* ===== NAVIGATION BAR ===== */
-
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #8b2e2e;
-    padding: 15px 40px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
-}
-
-.nav-logo {
-    color: white;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-.nav-links a {
-    color: white;
-    text-decoration: none;
-    margin-left: 25px;
-    font-weight: 500;
-}
-
-.nav-links a:hover {
-    color: #f0a500;
-}
-
-
-/* ===== MAIN PAGE CONTAINER ===== */
-
-.container {
-    width: 80%;
-    max-width: 900px;
-    margin: 40px auto;
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
-}
-
-
-/* ===== PRODUCT CARDS ===== */
-
-.product-card {
-    background: #fff8f0;
-    padding: 20px;
-    margin-bottom: 25px;
-    border-radius: 10px;
-    border-left: 6px solid #c75b12;
-    box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.1);
-}
-
-
-/* ===== HEADINGS ===== */
-
-h1 {
-    text-align: center;
-    color: white;
-    margin-top: 40px;
-}
-
-h2 {
-    color: #8b2e2e;
-    margin-bottom: 10px;
-}
-
-
-/* ===== FORM INPUTS ===== */
-
-input,
-select,
-textarea {
-    width: 100%;
-    padding: 8px;
-    margin-top: 5px;
-    margin-bottom: 15px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-}
-
-
-/* ===== BUTTON ===== */
-
-button {
-    background: #8b2e2e;
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #c75b12;
-}
-
-
-/* Confirmation Page Styling */
 
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #8B0000, #FF7A00, #FFD580);
-    margin: 0;
-    color: #333;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    min-height: 100vh;
 }
 
 
-/* Center container */
+/* ── MEHNDI BACKGROUND ──
+   theme.js fills this element with the mehndi SVG pattern.
+   Just add: <div class="mehndi-bg" data-lerusha-mehndi></div>
+*/
 
-.container {
-    max-width: 500px;
-    margin: 80px auto;
-    background: #fff;
-    padding: 30px;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+.mehndi-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.mehndi-bg svg {
+    width: 100%;
+    height: 100%;
 }
 
 
-/* Heading */
+/* ── NAV (shared look; each page keeps its own links/content) ── */
 
-.container h1 {
-    color: #8B0000;
-    margin-bottom: 20px;
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(255, 241, 199, .92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
 }
 
-
-/* Text */
-
-.container p {
-    font-size: 16px;
-    margin: 10px 0;
-}
-
-
-/* Button */
-
-.btn {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 12px 25px;
-    background: #FF7A00;
-    color: white;
+.nav-wordmark {
+    font-family: 'Abril Fatface', serif;
+    font-size: 1rem;
+    color: var(--ink);
     text-decoration: none;
-    border-radius: 25px;
-    font-weight: bold;
-    transition: 0.3s;
 }
 
-.btn:hover {
-    background: #e66a00;
+.nav-link,
+.nav-back {
+    font-size: .72rem;
+    letter-spacing: .08em;
+    color: var(--dust);
+    text-decoration: none;
+    transition: color .2s;
+}
+
+.nav-link:hover,
+.nav-back:hover {
+    color: var(--rose);
+}
+
+.nav-sep {
+    color: var(--border);
 }
 
 
-/* Navbar (if not already styled) */
+/* ── MARIGOLD GARLAND TORAN ──
+   theme.js fills this element with the garland SVG pattern.
+   Just add: <div class="garland-toran" data-lerusha-garland></div>
+   right after </nav>. If your nav is position:fixed (not sticky),
+   add class "garland-toran--fixed-nav" too, for top clearance.
+*/
 
-.navbar {
-    background: #8B0000;
-    color: white;
-    padding: 15px 20px;
-    font-weight: bold;
+.garland-toran {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 78px;
+    pointer-events: none;
+    overflow: visible;
+    filter: drop-shadow(0 6px 10px rgba(74, 30, 12, .1));
+    transform-origin: top center;
+    animation: garlandSway 5s ease-in-out infinite;
 }
 
-.container h1 {
-    color: #222;
+.garland-toran--fixed-nav {
+    margin-top: 66px;
 }
 
-.settings-section {
-    background: #fff;
-    border-radius: 12px;
-    padding: 1.5rem;
-    margin-bottom: 2rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+.garland-toran svg {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
-.settings-note {
-    color: #666;
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
+@keyframes garlandSway {
+    0%,
+    100% {
+        transform: rotate(0deg) translateY(0);
+    }
+    50% {
+        transform: rotate(-.6deg) translateY(3px);
+    }
 }
 
-.settings-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+@media (max-width: 720px) {
+    .garland-toran {
+        height: 56px;
+    }
+    .garland-toran--fixed-nav {
+        margin-top: 58px;
+    }
 }
 
-.settings-row {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
+
+/* ── SHARED ANIMATIONS ── */
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.settings-row label {
-    font-weight: 600;
+@keyframes shimmerGold {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 220% 50%;
+    }
 }
 
-.settings-row input {
-    padding: 0.6rem 0.9rem;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 1rem;
-    max-width: 320px;
+.shimmer-text {
+    background: linear-gradient(100deg, var(--copper) 0%, var(--gold-shimmer) 22%, var(--rose) 48%, var(--gold-shimmer) 74%, var(--copper) 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerGold 6s linear infinite;
 }
 
-.settings-save-btn {
-    align-self: flex-start;
-    padding: 0.6rem 1.4rem;
-    background: #2d6a4f;
-    color: #fff;
+
+/* ── PRIMARY BUTTON (shared, optional to use) ── */
+
+.btn-primary {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .8rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: linear-gradient(135deg, var(--rose), var(--rose-dk));
+    padding: 1rem 3rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    box-shadow: 0 4px 28px rgba(233, 133, 43, .3);
     border: none;
-    border-radius: 8px;
-    font-size: 1rem;
     cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
 }
 
-.settings-save-btn:hover {
-    background: #1b4332;
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 26px rgba(233, 133, 43, .4);
+}
+
+
+/* ── REDUCED MOTION ── */
+
+@media (prefers-reduced-motion: reduce) {
+    .garland-toran,
+    .shimmer-text,
+    [class*="petal"] {
+        animation: none !important;
+    }
 }

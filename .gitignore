@@ -1,0 +1,28 @@
+# ── Database ──
+# Runtime data — never commit the live database
+orders.db
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Compiled binaries ──
+*.exe
+*.exe~
+house-of-lerusha
+
+# ── Environment / secrets ──
+.env
+.env.*
+
+# ── Logs & temp files ──
+*.log
+tmp/
+
+# ── OS junk ──
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ── Editor ──
+.vscode/
+.idea/
